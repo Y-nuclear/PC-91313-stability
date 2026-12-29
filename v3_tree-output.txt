@@ -1,0 +1,22 @@
+certificate.py 97c1cc69118214cff247802c89077926e9d3aa9b4288c3611588a6d13e238605
+verify.py 2b4c148f928af69a2eabecca51d4aaa0ed936a152aefd0cfb087095c59184382
+Center False matching rational terms [123, 135]
+Center True matching rational terms [330, 287]
+Chord numerator maxima 9223358842721533951 6917512534973480959 boundary threshold 70368744177473
+Root (8, 5, 4, 2) entries 1620 cap 29722594046958 split cap 7608984076021248
+Exterior degrees (8, 5, 4, 2) coefficient bound 29722594046958
+Exterior nodes 89415 depth 38
+Leaves {'L1': 3187, 'L2': 1370, 'U1': 5855, 'U2': 3911, 'center': 71, 'lower': 4159, 'mass': 2325, 'polynomial': 18318, 'upper': 5512}
+Verified total volume fraction 1
+All 89415 nets match. Unbounded integer comparisons 144852300
+Independent leaves {'L1': 3187, 'L2': 1370, 'U1': 5855, 'U2': 3911, 'center': 71, 'lower': 4159, 'mass': 2325, 'polynomial': 18318, 'upper': 5512} depth 38
+Min gap L1 63/2097152
+Min gap L2 21/1048576
+Min gap U1 253/10485760
+Min gap U2 108510940401/1407374883553280
+Min gap center 77/1638400
+Min gap lower 9/16777216
+Min gap mass 3/1048576
+Min gap polynomial 42652551306136557822954213
+Min gap upper 7/1048576
+PASS independent tree replay

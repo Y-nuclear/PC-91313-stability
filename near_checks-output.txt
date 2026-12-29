@@ -1,0 +1,3 @@
+PASS moment relations, forcing cancellation and averaged energy identity
+PASS local upper coefficient 24599/2376 < 11
+PASS interval constants, filtered norm and constant-profile expansion

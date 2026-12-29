@@ -1,0 +1,3 @@
+Gram projection verified by 64-term bound
+Root (8, 5, 4, 2) entries 1620 cap 29722594046958 split cap 7608984076021248
+Center terms 10065 leaves 648 max depth 8 X lower >= 573532769637 /10^12 radial lower >= 238177481 /10^15

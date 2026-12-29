@@ -1,0 +1,7 @@
+Both envelopes integrated. Tangency, upper graph and linear form agree.
+Center strict after division, leaves 648 depth 8 terms 10065
+Exterior degrees (8, 5, 4, 2) coefficient bound 29722594046958
+Exterior nodes 89415 depth 38
+Leaves {'L1': 3187, 'L2': 1370, 'U1': 5855, 'U2': 3911, 'center': 71, 'lower': 4159, 'mass': 2325, 'polynomial': 18318, 'upper': 5512}
+Verified total volume fraction 1
+PASS. Stability coefficient 1/100

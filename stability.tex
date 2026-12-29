@@ -1,0 +1,368 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,xcolor,fancyhdr,titlesec}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{162B3E}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{cloud}{HTML}{ECF6F3}
+\hypersetup{pdftitle={Quantitative stability for a periodic domino wave},pdfauthor={YNuclear}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\small\bfseries PHYSICS COMMONS \enspace / \enspace PC-91313}
+\fancyhead[R]{\sffamily\small\color{ink}Classical mechanics}
+\fancyfoot[L]{\small\sffamily\color{ink}Research draft \enspace / \enspace stability estimate \enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{1ex}{1.3ex}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pagehead}[1]{\clearpage\section{#1}}
+\newcommand{\panel}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{cloud}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\linespread{1.045}\raggedbottom
+\begin{document}
+
+{\color{ink}\bfseries\sffamily\fontsize{23}{26}\selectfont
+Quantitative stability for a periodic\\domino wave\par}
+{\sffamily\color{sea}\textbf{YNuclear}\enspace\textperiodcentered\enspace Independent Researcher\par}
+\textit{An extension of Zongzheng Zhang's full solution claim for PC-91313}
+
+\panel{\lead{Main result} For all admissible periodic gap profiles, the dimensionless travel time satisfies
+\[
+ \boxed{\quad C[p]-1\ \ge\ \frac{1}{100P}\int_0^P
+             \frac{(L(x)-1)^2}{L(x)}\dd x .\quad} \tag{1}
+\]
+Consequently no pattern beats the fastest uniform wave, and only the profile \(p=1\) almost everywhere ties it. The coefficient \(1/100\) is a certified lower bound. Its optimal value is unknown here.}
+
+\section{Problem, attribution and scope}
+We use the dense-limit problem posed by Xinglang Zhang and Zhiqing Cui [1,2]. A profile \(p\) is piecewise constant of arbitrary period \(P>0\), with finitely many intervals per period and \(\min p>4/9\). At front position \(x\), distance \(s\) runs backward along the row. Solve
+\[
+ u_{ss}=p(x-s)u,\quad u(x,0)=1,\quad u_s(x,0)=0,\quad
+ L(x)=\int_0^\infty u^{-2}\dd s,\quad J(x)=\int_0^\infty u^{-4}\dd s .
+\]
+Take the positive periodic energy \(W\) and mean travel time
+\[
+ W_x=p(3-2L)-W/J,\qquad C[p]=P^{-1}\int_0^P p\sqrt{J/W}\dd x.
+\]
+At constant \(p=\lambda^2\), \(C^2=\lambda^3/(3\lambda-2)\), minimized at one. The speed relative to that optimum is \(1/C\).
+
+\lead{Prior work} Zongzheng Zhang [3,4] submitted the full comparison and equality case in issue 13556. We reproduced the six supplied checks. The frozen history integral, three moment projection, comparison families, and split into center and exterior tests below follow that work. The independent certificate here adds a positive quadratic penalty, increases the two polynomial degrees, and uses new coefficients and rational bounds. The global comparison is credited to [3]. This draft has no official verdict.
+
+\lead{Consequences} Sections 8--9 give a reverse estimate near the optimum. At fixed period, travel times tend to one precisely when the cumulative spacing on every interval tends uniformly to that of the unit profile. The gaps themselves can still oscillate by a fixed amount. All results concern the developed dense-limit wave of hinged dominoes, with no claim about finite thickness or ordinary free-standing tiles.
+
+\pagehead{Three moments of the moving row}
+Let \(dz=p(x)\dd x\), write a dot for differentiation in \(z\), and set \(R=\int_0^P p\dd x\). Brackets with subscripts denote averages in \(x\) or \(z\) over their respective periods \(P\) and \(R\). Define, for a fixed old position \(y\le x\),
+\[
+ A(x,y)=u(x,x-y),\quad g=A^{-2},\quad
+ v=\int_y^x g(x,\eta)\dd\eta,\quad w=L-v .
+\]
+Comparison with the constant minimum and maximum of \(p\) gives hyperbolic cosine bounds on \(A\), so \(0<L<3/2\) and \(J>0\), both bounded away from zero for each fixed profile. The source of \(W\) is positive, and the homogeneous flow contracts over a period. Thus the required periodic \(W\) exists and is unique.
+
+\lead{Differentiation} At fixed \(x\), \(A_{yy}=p(y)A\) with terminal data \(1,0\). Differentiating both data at \(x\) shows \(A_x\) solves the same equation with terminal values \(0,-p(x)\). Hence \(A_x=p(x)Av\) by reduction of order. The formulas hold between jumps and extend by absolute continuity of the states. Exponential decay of \(g\) and \(v\le L\) justify the past integrals. At fixed \(y\),
+\[
+ \dot g=-2vg,\quad \dot v=1/p-v^2,\quad
+ \dot L=1/p-L^2,\quad \dot w=-w(2L-w).
+\]
+For \(\dot v\) use \(v_y=-g\). The coordinate \(w\) increases from zero to \(L\) with \(\dd w=g\dd y\). We retain the same letter \(g\) in this coordinate. Define
+\[
+ J=\int_0^L g\dd w,\qquad
+ K=\int_0^L (L-w)g\dd w,\qquad
+ K_2=\int_0^L (L-w)^2g\dd w.
+\]
+The integral for \(J\) is the original one. Since \(K=\int_{-\infty}^x vg^2\dd y\) and \((vg^2)^{\boldsymbol{\cdot}}=(1/p-5v^2)g^2\), we get
+\[
+ \dot J=1/p-4K,\quad \dot K=J/p-5K_2,\qquad
+ Y=WJ,\quad \dot Y=(3-2L)J-4KY/J . \tag{2}
+\]
+
+\lead{Why the penalty has this weight} Put \(D=J/\sqrt Y,\ h=L-1\). Integrating over one period gives
+\[
+ \int_0^R D\dd z=PC,\qquad \int_0^R L^2\dd z=P,\qquad
+ \int_0^R Lh^2\dd z=\int_0^P h^2/L\dd x . \tag{3}
+\]
+Indeed \(pL^2=1-L_x\), and \((h^2/L)L_x\) integrates to zero as a total derivative. Thus (1) follows if we can find a periodic absolutely continuous \(S\) with \(D-\dot S-L^2\ge Lh^2/100\).
+
+\pagehead{The frozen history and its projection}
+Following [3], set \(F_0(x)=\exp(\int_0^x 1/L(s)\dd s)\). Then \(F_0''=p F_0\) almost everywhere. At fixed \(x\), the Wronskian \(F_0'A-F_0 A_y\) is constant in \(y\), equal to \(F_0(x)/L(x)\). Integrating the derivative of \(F_0(y)/A(x,y)\) from \(-\infty\), where the ratio vanishes, gives
+\[
+ w=\frac{L(x)F_0(y)}{F_0(x)A(x,y)},\qquad
+ \frac gw=\frac1{L(y)}+\frac{g_w}{2}.
+\]
+Here \(F_0(y)/A(x,y)\to0\) exponentially as \(y\to-\infty\). The second identity uses \(w_y=g,\ g_w=-2A_y/A\). The function \(f=1/L(y)-1\) is constant during evolution at fixed \(y\). Set \(t=w/L,\ \alpha(t)=Lf(Lt)\), where \(f\) is viewed as a function of \(w\) at the current front. Define
+\[
+ B_0=\frac12\int_0^L [w^2 f(w)^2-(1-w)^2]\dd w,\quad
+ I=\int_0^1 (3-2t)t^2\alpha(t)^2\dd t .
+\]
+Differentiation at fixed \(y\) uses \((w^2g)^{\boldsymbol{\cdot}}=-2(3L-2w)w^2 g\). The endpoint terms are \(h^2/(2p)\) and \(-h^2\dot L/2\), so
+\[
+ -\dot B_0=L^2(I-h^2/2). \tag{4}
+\]
+Boundedness of \(f\) and exponential decay suffice at the past end, even if \(f\) has no limit there. Simultaneous translation of \(x,y\) by \(P\) makes \(B_0\) periodic.
+
+\lead{Projection} Define \(m,i,j\) as the integrals of \(E(t)=g(Lt)-2Lt+L^2t^2\) against \(1,1-2t,1-6t+6t^2\), respectively. The identity for \(g/w\) gives \((E/t^2)'=-2\alpha/t^2\) in \(t\), with \(E(1)=h^2\). Thus \(E(t)=h^2t^2+2t^2\int_t^1\alpha(r)r^{-2}\dd r\). Changing the order of integration yields
+\[
+ \zeta=\begin{pmatrix}m-h^2/3\\i+h^2/6\\j-h^2/30\end{pmatrix}
+ =\int_0^1 t\alpha(t)q(t)\dd t,\qquad
+ q(t)=\begin{pmatrix}2/3\\2/3-t\\2/3-3t+12t^2/5\end{pmatrix}.
+\]
+For each weight \(p_j\), \(2\int_0^r t^2p_j(t)\dd t=r^3q_j(r)\). The integral interchange is justified by bounded \(\alpha\).
+
+Let \(G=\int_0^1 qq^\top/(3-2t)\dd t\). Completing a square gives \(I\ge\zeta^\top G^{-1}\zeta\). We use the weaker \(I\ge\zeta^\top H\zeta\) with
+\[
+ H=10^{-4}\begin{pmatrix}
+58274&-64826&91377\\ -64826&329477&-249131\\91377&-249131&581884
+ \end{pmatrix}.
+\]
+To prove \(H^{-1}\succeq G\), replace \(1/(3-2t)\) by the first 48 geometric terms plus the uniform remainder bound \((2/3)^{48}\). This increases the Gram matrix in positive semidefinite order. The code checks positive leading principal minors for \(H\) and for \(H^{-1}\) minus that rational majorant.
+
+\pagehead{A quartic certificate for a uniform penalty}
+Use the coordinates of [3],
+\[
+ a=J/L,\quad b=4K/L^2,\quad c=K_2/L^3,\quad B=b-2a,\quad M=6c-3b/2+a .
+\]
+Then \(m=a-L+L^2/3,\ i=B/2+L/3-L^2/6,\ j=M+L^2/30\). Write \(Q_d=\dot Q/L^2\) for a scaled derivative. The combinations
+\[
+ U=1+3(J-L),\qquad V=3/2+6[(1-L)(J-L)+K-L^2/2]
+\]
+satisfy \(U_d=3(1-b)\) and \(V_d=6[(1-L)(1-b)+L(a-5c)]\) by (2). The explicit \(1/p\) terms cancel.
+
+\lead{Coefficients} Put \(c_0=0.0205706\). For each row below, take the dot product of its coefficients with the monomials \(V^d,UV^{d-1},\ldots,U^d\) in that order. Sum the indicated rows for \(F\), and add the rows for \(T\) to \(3/4\). All entries are exact decimals.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{crrrrr}
+\hline
+Row & \(V^d\)& \(UV^{d-1}\)&\(U^2 V^{d-2}\)&\(U^3 V^{d-3}\)&\(U^4\)\\\hline
+\(F_2\)&0.0946270&$-0.2048360$&0.1317641\\
+\(F_3\)&$-0.3876992$&1.4042790&$-1.8277461$&0.8154976\\
+\(F_4\)&0.3378880&$-1.7403178$&3.7767678&$-4.0000000$&1.7550481\\
+\(T_1\)&0.2117584&$-0.2312602$\\
+\(T_2\)&$-0.5628939$&1.6080255&$-1.1252323$\\
+\(T_3\)&$-1.0217520$&1.6957152&1.3422292&$-2.6592865$\\\hline
+\end{tabular}
+\end{center}
+Define \(e=c_0(\zeta^\top H\zeta-h^2/2)\), \(\beta=1/100\), and
+\[
+\begin{aligned}
+ S&=(L-J)/2+3Y/4+(Y-4/9)(T-3/4)+F+c_0B_0,\\
+ X&=2a(bT-LaT_d),\\
+ Z&=\tfrac23\big[(3-2L)aT+L((b+1)/2+F_d-4T_d/9-e)+\beta h^2\big].
+\end{aligned} \tag{5}
+\]
+Using (2), (4) and \(Y=J^2/D^2\) gives
+\[
+ D-\dot S-L^2-\beta Lh^2
+ =D+\frac{L^3X}{2D^2}-\frac32 LZ+c_0L^2(I-\zeta^\top H\zeta).
+\]
+The last term is nonnegative. For \(X>0\), the minimum of the first two terms in \(D>0\) is \(3L\sqrt[3]X/2\), attained at \(D=L\sqrt[3]X\). We will verify
+\[
+ X>0,\qquad Q:=X-Z^3\ge0. \tag{6}
+\]
+Then periodicity of \(S\) and (3) prove (1). At equality in \(C\ge1\), (1) forces \(L=1\) everywhere, and \(L_x=1-pL^2\) forces \(p=1\) almost everywhere. Conversely this profile gives \(u=\cosh s,\ L=1,\ J=W=2/3\).
+
+\pagehead{Which moments are feasible?}
+Here we detail the constraints used to exclude impossible boxes, following [3, Section 4]. Put \(\xi=v/L=1-t,\ \gamma(\xi)=g(L(1-\xi)),\ \mu=2L/3\). The integrals of \(\gamma\) against \(1,\xi,\xi^2\) are \(a,b/4,c\). For a parameter \(s\), compare with
+\[
+ \begin{aligned}
+ \gamma_s^-&=\begin{cases}
+ 1-\mu^2\xi^2,&0\le\xi\le s,\\
+ 2\mu(1-\xi)+\dfrac{1-\mu^2s^2-2\mu(1-s)}{(1-s)^2}(1-\xi)^2,&s<\xi\le1 ,
+ \end{cases}\\
+ \gamma_s^+&=(1-s\xi)^2-\mu^2\xi^2 .
+ \end{aligned}
+\]
+For the first use \(0\le s\le1\) and omit the second piece at \(s=1\). For the second use \(0\le s\le1-\mu\).
+
+\lead{Crossings} Let \(G_*=\sqrt\gamma\). Then \(G_*'=L A_y\) in \(\xi\), so \(G_*''=-L^2p(y)G_*^{-3}\). Each positive comparison square root on a smooth piece satisfies the equality equation with \(L^2p(y)\) replaced by \(\mu^2\). Where \(G_*\) falls below such a square root, the difference is concave, hence a negative interval cannot have two zero endpoints. Comparison with \(\sqrt{1-\mu^2\xi^2}\) from the common initial data \(1,0\) gives \(\gamma\le1-\mu^2\xi^2\), since the difference starts with negative curvature and keeps decreasing while negative. On the lower tail the difference vanishes at one, so any negative interval touches \(s\). For the upper family it vanishes at zero, so any negative interval reaches one. Thus \(\gamma-\gamma_s^-\) has order minus then plus with cut \(\ell\in[s,1]\), and \(\gamma-\gamma_s^+\) has order plus then minus with \(\ell\in[0,1]\). Endpoint cuts include constant signs. At \(s=0\) the lower curve matches both endpoints and lies below \(\gamma\).
+
+\lead{Mass and first moment} Denote the three comparison moments by \(a_s,d_s,c_s\). The masses are
+\[
+ a_s^-=[1+\mu+(1-\mu)(2s+\mu s^2)]/3,\qquad
+ a_s^+=1-s+(s^2-\mu^2)/3 .
+\]
+They span \((1+\mu)/3\le a\le1-\mu^2/3\), which contains the actual mass by the bounds at \(s=0\) and \(s=1\) of the lower family. At matched mass integrate the signed difference times \(\xi-\ell\), giving \(b\ge4d_s\) for the lower family and \(b\le4d_s\) for the upper. The lower graph \(4d_s-2a_s\) has increasing slope \(3s-1\) in \(a_s\). Its tangents and the upper graph give
+\[
+ \begin{aligned}
+ B&\ge (3s-1)a-s-s^2+[\mu(1-s)^3+\mu^2 s^3]/3\quad (0\le s\le1),\\
+ B&\le a-1+s/3,\qquad 3s-s^2=3-3a-\mu^2\quad\text{at upper match}.
+ \end{aligned} \tag{7}
+\]
+
+\lead{Second moment} Without matching mass write
+\(\Delta=(a-a_s,b/4-d_s,c-c_s)\). For the lower family the two tests are
+\[
+ \Delta_3-\ell\Delta_2\ge0,\qquad
+ \Delta_3-(1+\ell)\Delta_2+\ell\Delta_1\le0 . \tag{8}
+\]
+These follow from weights \(\xi(\xi-\ell)\) and \((\xi-1)(\xi-\ell)\). Both signs reverse for the upper family. The script independently integrates the envelope polynomials and checks the identities used for (7).
+
+\pagehead{Exact verification near equality}
+A short description of the verification is included to make the computational steps auditable. The calculation uses two parameterizations of the very same \(X,Z\) from (5). The center uses affine rescalings of \(h,m,i,j\) with radii
+\[
+ (r_1,r_2,r_3,r_4)=(0.06,\ 0.03,\ 0.0225,\ 0.0225).
+\]
+For the exterior we use \((L,a,B,M)\). The conversion uses the three identities on page 4. In both cases we work with normalized polynomials, without multiplying by \(L\). The scripts operate on rational coefficients before subdivision.
+
+\lead{Bernstein rules} On the unit interval the functions \(\binom nk t^k(1-t)^{n-k}\) for \(0\le k\le n\) are nonnegative and sum to one. For monomial \(t^j\) the coefficient at \(k\) is \(\binom kj/\binom nj\), interpreted as zero for \(k<j\), by the binomial theorem. For a tensor product use these conversions in each variable. For a coefficient line \(b_0,\ldots,b_n\), the left-half coefficients for \(t\mapsto t/2\) are
+\[
+ b_i^- = 2^{-i}\sum_{k=0}^i\binom ik b_k .
+\]
+Reversing the input and output indices gives the right half. These follow by expanding in the same basis. Thus bisection and restriction use nonnegative weights.
+
+\lead{Center calculation} Let \(x=(h/r_1,m/r_2,i/r_3,j/r_4)\) in \([-1,1]^4\).
+The constant coefficient of \(X\) is one. The sum of the absolute nonconstant coefficients is less than one, proving \(X>0\). The polynomial \(Q=X-Z^3\) has 10,065 terms of degrees 2 through 48, with constant and linear parts zero. Write \(x=\rho\omega\), \(0<\rho\le1\), \(\|\omega\|_\infty=1\). For homogeneous parts \(Q_j\),
+\[
+ \frac{Q(\rho\omega)}{\rho^2}
+ \ \ge\ \sum_{j=2}^8 \rho^{j-2} Q_j(\omega)-E_* ,
+\]
+where \(E_*\) sums the absolute coefficients of all higher degrees.
+
+Convert the right side to degree six in \(\rho\). On each of the eight faces, substitute \(\omega_i=\pm1\) for the fixed coordinate and \(2t-1\) in each free coordinate. For each of the seven radial coefficients, use the degree-eight tensor Bernstein expansion in these three variables. The recursion accepts a patch only when all entries are strictly positive. Otherwise it bisects, cycling the three axes. Clearing rational denominators and multiplying a whole tensor by a positive integer does not change any signs.
+
+\panel{\lead{Center verdict} All 648 terminal patches were positive, with maximum depth 8. Thus \(Q>0\) throughout the punctured center box. At the origin \(X=Z=1\).}
+
+\pagehead{Exact verification on the remaining domain}
+The exterior starts from
+\([0,3/2]\times[1/4,1]\times[-1/2,0]\times[-1/8,1/8]\)
+in \(L,a,B,M\). The first two bounds follow above. Since \(\gamma\) decreases from one to zero, it is an average of step functions on initial intervals. A step of length \(s\) gives \(B=2s^2-2s\) and \(M=2s^3-3s^2+s\), with \(|M|\le1/(6\sqrt3)\).
+
+\lead{Polynomial test} Use the common tensor degrees \((8,5,4,2)\). Round coefficients of \(X,-Z\) down after scaling by \(S_*=2^{37}\). Each bisection is applied by the integer midpoint matrix from Section 6, scaled by \(2^n\) and rounded down once after division. Each unscaled sum uses nonnegative integer weights totaling at most \(2^8\). The largest absolute starting entry is \(29\,722\,594\,046\,958\), so signed 64-bit arithmetic suffices.
+
+A sufficient test for each pair \(x,-z\) is \(x>\max(0,z)^3/S_*^2\). Indeed the function \(u\mapsto\max(0,u)^3\) is convex and increasing, so Jensen gives (6). For \(a_*=\max(0,z)<8S_*\), write \(a_*=2^{19}k+r,\ 0\le r<2^{19}\). The chord bound
+\[
+ a_*^3/S_*^2\le k^3/2^{17}+r(3k^2+3k+1)/2^{36}
+\]
+uses \(k<2^{21}\). Both numerators fit in signed 64-bit integers. Taking both floors and adding two still bounds the right side above. A failed sufficient test never excludes a box.
+
+\lead{Other decisions} A floating-point search only suggests a decision. The code verifies it with rational arithmetic using exact dyadic box endpoints. A center transfer requires all four centered coordinates within their radii by interval bounds. For mass and the lower tangent in (7), use \(u=\min \mu\) and the most favorable mass endpoint. For the upper graph let \(A=\max a,\ y=\min B,\ d=3(y-A+1)\). At a feasible point \(d\le s-3(A-a)\le1\). If \(d>0\), the slope of \(3s-s^2\) is at least one, so \(3A-3+u^2+3d-d^2\le0\).
+
+For (8), round a candidate \(s\) down to the \(2^{-24}\) grid, clipping upper-family parameters to \(1-\max\mu\) as needed. Each expression is affine in the cut, so test both cut endpoints. The actual term is affine in \(a,B,M\), and its extrema occur at corners. The reference term is quadratic in \(\mu\). Bound it by its three Bernstein coefficients from the endpoint and midpoint values. Only a strict contradiction at both cut endpoints removes the box. For example, the first lower-family test requires the actual \(c-\ell b/4\) to be at least \(c_s-\ell d_s\). Reject the box if, at both \(\ell=s,1\), the largest possible left side is strictly below the smallest reference coefficient.
+
+\lead{Result} Otherwise bisect the next coordinate cyclically. The 89,415 nodes, at maximum depth 38, include 18,318 polynomial leaves, 26,319 geometric exclusions and 71 center transfers. The leaf volumes sum to the entire root volume. This proves (6) and therefore (1). \(\square\)
+
+\lead{Independent arithmetic replay} A second implementation rebuilt all 1,620 root coefficients by rational homogenization. It recomputed the coefficients at every split using unbounded integers, the polynomial signs by direct cubing and the geometric bounds by a separate integration. All 144,852,300 integer entries agreed. This checks the arithmetic of the certificate. It does not replace the differential comparisons in Section 5.
+
+\pagehead{How close to optimal is a given profile?}
+Define the defect
+\[
+ \mathcal A=\av{h^2/L}_x,\qquad \delta=\norm h_\infty,\qquad h=L-1 .
+\]
+We show that, for every period, \(\delta\le0.01\) implies
+\[
+ \boxed{\quad \mathcal A/100\ \le\ C-1\ \le\ 11\mathcal A .\quad} \tag{9}
+\]
+Only the lower bound needs the computer-assisted proof. The upper bound uses just the evolution and the frozen integral.
+
+For \(r=2,\infty\) use normalized \(z\)-norms and set \(\sigma_r=\|h\|_r\).
+With \(f_*=t\alpha(t)\), (4) gives \(\|\|f_*\|_{L^2_t}\|_2\le1.01\sigma_2/(0.99\sqrt2)\).
+For the supremum in \(z\) the bound is \(1.01\delta/(0.99\sqrt3)\) directly from \(\alpha\).
+Both are at most \(0.73\sigma_r\). Write \(a_0=2/3,\ q_0=a/a_0-1\).
+By the first two components of \(\zeta\),
+\[
+ q_0=h/2+\int_0^1 f_*\dd t,\qquad
+ b-1=2h/3+\int_0^1(8/3-2t)f_*\dd t .
+\]
+Cauchy--Schwarz gives \(\|q_0\|_r\le1.23\sigma_r,\ \|b-1\|_r\le2\sigma_r\).
+For \(y_0=Y/a_0^2\), set \(\nu=L/[a_0(1+q_0)]\). Equation (2) gives
+\[
+ \dot y_0+\nu b(y_0-1)=\nu N,\qquad
+ N=(1-2h)(1+q_0)^2-b .
+\]
+Expanding yields \(N=-5h/3+\int_0^1(2t-2/3)f_*\dd t-4hq_0+(1-2h)q_0^2\).
+The kernel has norm \(2/3\), so \(\|N\|_r\le2.22\sigma_r\). Multiply by \(y_0-1\) and integrate for the rms norm, and compare with constant barriers for the supremum norm. Thus
+\[
+ \|y_0-1\|_r\le
+ \frac{1.01\cdot1.0123}{0.99\cdot0.9877\cdot0.98}\,2.22\sigma_r
+ <2.4\sigma_r
+\]
+for nonzero \(h\). Hence \(\sqrt{y_0}\ge0.98\), and \(v_0=D-1=L(1+q_0)/\sqrt{y_0}-1\) satisfies \(\|v_0\|_r\le(1+1.01\cdot1.23+2.4/1.98)\sigma_r/0.98\le3.6\sigma_r\).
+
+Expand \(2(\sqrt Y)^{\boldsymbol{\cdot}}=(1-2h)D-L^2 b/D\). The mean of \(L^2(b-1)=(L-J)^{\boldsymbol{\cdot}}\) vanishes, giving
+\[
+ 2P(C-1)=\int_0^R\left(\frac{(1+2h)v_0^2+h^2-v_0 L^2(b-1)}{1+v_0}-2h^2\right)\dd z .
+\]
+Use \(1+v_0\ge0.96,\ \|L^2(b-1)\|_2\le2.05\sigma_2\) and \(P\mathcal A\ge0.99R\sigma_2^2\).
+The coefficient for the upper bound is at most
+\(\big[(1.02\cdot3.6^2+1+3.6\cdot2.05)/0.96-2\big]/1.98<11\).
+
+\pagehead{A criterion in the original gap variable}
+Fix \(P>0\). Let \(I\) run over all cyclic intervals of length at most \(P\), including a whole period. Define
+\[
+ d=\sup_I\left|\int_I(p-1)\dd x\right|,\quad
+ D_P=(1-e^{-5P/3})^{-1},\qquad r=1/L-1 .
+\]
+Then \(r_x+(2+r)r=p-1\) and \(2+r>5/3\). For fixed \(x\), use the kernel \(k(s)=\exp(-\int_s^x(2+r)\dd y)\) on \([x-P,x]\).
+Periodicity gives \((1-k(x-P))r(x)=\int_{x-P}^x k(s)(p(s)-1)\dd s\). Integration by parts with \(\int_s^x(p-1)\dd y\) bounds the right side by \(d(k(x-P)+\int k')=d\). Hence \(\|r\|_\infty\le D_P d\), and \(\delta\le1.5D_Pd\).
+Conversely, if \(\delta\le0.01\), direct integration of the equation for \(r\) gives \(d\le3(1+P)\delta\).
+
+Since \(L_x\le1\), the absolute deviation is at least \(\delta/2\) on an interval of length \(\min(P,\delta/2)\), just before a positive maximum or just after a negative minimum realizing \(\delta\). As \(L<3/2\) and \(\delta\le1\),
+\[
+ \frac{\delta^3}{6\max(1,2P)}\le\mathcal A=\av{Lr^2}_x
+ \le\tfrac32D_P^2d^2 .
+\]
+Combining with (9), whenever \(d\le1/(150D_P)\),
+\[
+ \boxed{\quad\frac{d^3}{16200(1+P)^3\max(1,2P)}
+ \le C-1\le \frac{33}2 D_P^2d^2 .\quad} \tag{10}
+\]
+
+\lead{Near minimizers} By (1), \(C\to1\) forces \(\mathcal A\to0\) and then \(\delta,d\to0\). Conversely \(d\to0\) gives \(C\to1\). This is equivalent to weak convergence of \(p(x)\dd x\) to \(\dd x\) on the period circle. Indeed step approximation and bounded total masses give one direction. For the other, weak convergence gives convergence on the arcs of any fixed finite grid since endpoints have zero limiting mass. Positivity traps each arc between grid arcs with length difference at most twice the mesh.
+
+\lead{A quadratic norm} Let \(u_*\) be the periodic solution of \((\partial_x+2)u_*=p-1\). Since \((\partial_x+2)(u_*-r)=r^2\), integration against \(u_*-r\) gives
+\(\|u_*-r\|_{2,x}\le\|r\|_\infty\|r\|_{2,x}/2\).
+For \(\delta\le0.01\), (9) therefore implies
+\[
+ 0.009\sum_{n\in\mathbb Z}\frac{|\widehat{p-1}(n)|^2}{4+(2\pi n/P)^2}
+ \ \le C-1\le\
+ 12\sum_{n\in\mathbb Z}\frac{|\widehat{p-1}(n)|^2}{4+(2\pi n/P)^2} .
+\]
+Here Fourier coefficients use the normalized \(x\)-average. The sum is \(\|u_*\|_{2,x}^2\) by Parseval. Rapid oscillations receive less weight, in agreement with [2].
+
+\pagehead{Sharp powers, provenance and reproduction}
+\lead{Why two powers occur in (10)} A small uniform bias changes the spacing everywhere. A short pair of opposite pulses changes it over only a small fraction of the period. Their cumulative discrepancies can be equal while their time penalties have different orders.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \X/\titletext in {0/Uniform bias,7.7/Opposite pulses}{
+ \begin{scope}[shift={(\X,0)}]
+ \node[anchor=west,text=ink,font=\small\sffamily\bfseries] at (-.1,1.91) {\titletext};
+ \draw[ink!55,->] (0,0)--(6.15,0) node[right] {\(x\)};
+ \draw[ink!55,->] (0,0)--(0,1.64);
+ \draw[dashed,ink!40] (0,1.31)--(5.8,1.31);
+ \node[left] at (0,1.31) {\(d\)};
+ \node[below] at (5.8,0) {\(P\)};
+ \node[below] at (0,0) {\(0\)};
+ \end{scope}}
+ \draw[sea,line width=1.6pt] (0,0)--(5.8,1.31);
+ \draw[sea,line width=1.6pt] (7.7,0)--(8.8,1.31)--(9.9,0)--(13.5,0);
+ \node[below] at (8.8,0) {\(\varepsilon\)};
+ \node[below] at (9.9,0) {\(2\varepsilon\)};
+\end{tikzpicture}
+
+{\small Cumulative excess \(\int_0^x(p(s)-1)\dd s\) with the same maximum \(d\).}
+\end{center}
+
+For a constant \(p=1+s\), \(d=P|s|\). The exact constant-profile formula on page 1 gives \(C-1\sim3s^2/8\) as \(s\to0\). This forces the exponent two in the upper bound.
+
+For fixed \(0<\eta<5/9\), let \(p-1\) equal \(+\eta\) on \([0,\varepsilon)\), \(-\eta\) on \([\varepsilon,2\varepsilon)\), and zero elsewhere in the period. Then \(d=\eta\varepsilon\), and \(\|r\|_\infty=O_P(\varepsilon)\) by Section 9. Since the pair has zero net forcing, integration gives \(r(2\varepsilon)-r(0)=O_P(\varepsilon^2)\). On the rest of the period the equation is homogeneous, hence \(r(0)=\lambda r(2\varepsilon)\) with \(\lambda\le e^{-5(P-2\varepsilon)/3}\) bounded away from one. Thus \(r=O_P(\varepsilon^2)\) off the pulses. It follows that \(\mathcal A=O_P(\varepsilon^3)\). By (9)--(10), \(C-1\) is bounded above and below by positive multiples of \(d^3\) for this family. This forces the exponent three in the lower bound.
+
+\lead{Reproduction} Run \texttt{python -B verify.py} in the supplied directory with NumPy and SymPy installed. This builds the polynomials from scratch and checks Sections 3--7. The independent check \texttt{python -I -B v3\_audit.py} differentiates the original expression for \(S\) before normalization and reconstructs each center patch directly from its endpoints. Further details and saved outputs are in \texttt{README.md}. No numerical fit is needed. Signs are certified by rational and integer arithmetic. The analytical reductions and interpretation require review.
+
+\lead{Sources}
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-91313}{Physics Commons PC-91313} and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/12102}{proposal 12102}, Xinglang Zhang and Zhiqing Cui.
+\item X. Zhang and Z. Cui, \href{https://github.com/DelicateNorman/domino-spacing-wave/blob/07f3b973be54220ad4c3fae64e2cb280067dd684/proof.md}{\textit{Can patterned domino spacing beat the fastest uniform wave?}} Sections 1, 4 and 6--7, 28 December 2026.
+\item Zongzheng Zhang, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/13556}{solution submission 13556} and \href{https://github.com/ZZongzheng0918/OpenRSI-Physics/blob/f02c92b8d5ee01749dd4028d9788650f3eb105d3/profile11_full.md}{\textit{Optimal spacing in the periodic dense domino model}}, Sections 1--6, 29 December 2026. Source of the global proof method and full comparison.
+\item Z. Zhang, \href{https://github.com/ZZongzheng0918/OpenRSI-Physics/blob/f02c92b8d5ee01749dd4028d9788650f3eb105d3/domino10_center.md}{\textit{Center certificate for the unrestricted domino comparison}} and \href{https://github.com/ZZongzheng0918/OpenRSI-Physics/tree/f02c92b8d5ee01749dd4028d9788650f3eb105d3}{pinned computational materials}. The radial subdivision method in Section 6 follows this appendix.
+\end{enumerate}
+{\small AI-assisted research draft prepared with OpenAI Codex. The numerical coefficients and the stability estimates in this note are offered for independent verification.}
+\end{document}
